@@ -13,7 +13,7 @@ from aiogram.types import CallbackQuery, FSInputFile, InputMediaPhoto
 from inline_buttons import *
 from handlers.main_handlers import main_router
 from handlers.payment_handlers import payment_router
-from handlers.payment_handlers import withdraw_router
+from handlers.withdraw_handlers import withdraw_router
 load_dotenv()
 
 tg_bot_token = os.getenv("TOKEN")
