@@ -11,45 +11,17 @@ from dotenv import load_dotenv
 from random import randint,choice
 from aiogram.types import CallbackQuery, FSInputFile, InputMediaPhoto
 from inline_buttons import *
-
+from handlers.main_handlers import main_router
 load_dotenv()
 
 tg_bot_token = os.getenv("TOKEN")
 print(tg_bot_token)
 dp = Dispatcher()
 
-
-
-
-
-
-
-
-@dp.message(F.text=="/start")
-async def cmd_start(message: Message):
-    await message.delete()
-    await message.answer("Добро пожаловать в Anus Casino", reply_markup=main_menu)
-
-#Меню депа
 @dp.callback_query(F.data == "btn_dep")
 async def handle_btn1(callback: CallbackQuery):
     await callback.answer("Меню пополнения ")
     await callback.message.edit_text("Меню Пополнения",reply_markup=dodep_menu)
-
-
-
-#Возврат в меню 
-@dp.callback_query(F.data == "btn_menu")
-async def handle_btn1(callback: CallbackQuery):
-    await callback.answer("Назад в меню")
-    await callback.message.edit_text("Главное меню Anus 777",reply_markup=main_menu)
-    
-@dp.callback_query(F.data == "btn_menu_from_img")
-async def handle_btn1(callback: CallbackQuery):
-    await callback.answer("Назад в меню")
-    await callback.message.delete()
-    await callback.message.answer("Главное меню Anus 777",reply_markup=main_menu)
-    
 
 #Оплата SBP
 @dp.callback_query(F.data == "btn_sbp")
@@ -105,7 +77,7 @@ async def handle_btn1(callback: CallbackQuery):
 
 async def main():
     bot = Bot(token=tg_bot_token)
-
+    dp.include_router(main_router) 
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
