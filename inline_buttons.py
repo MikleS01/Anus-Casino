@@ -70,7 +70,7 @@ withdraw_menu = InlineKeyboardMarkup(inline_keyboard=[
         InlineKeyboardButton(text="Вывод на мамину карту", callback_data="btn_visa_w"),
     ],
     [
-        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu_from",style="danger",icon_custom_emoji_id="5843680709926981861")
+        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu",style="danger",icon_custom_emoji_id="5843680709926981861")
     ]
 ])
 

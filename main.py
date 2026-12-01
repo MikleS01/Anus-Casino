@@ -103,7 +103,6 @@ async def handle_btn1(callback: CallbackQuery):
 
 
 
-
 async def main():
     bot = Bot(token=tg_bot_token)
 
