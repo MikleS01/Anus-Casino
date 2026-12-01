@@ -4,13 +4,13 @@ from aiogram import Router,F
 
 payment_router = Router()
 
-@dp.callback_query(F.data == "btn_dep")
+@payment_router.callback_query(F.data == "btn_dep")
 async def handle_btn1(callback: CallbackQuery):
     await callback.answer("Меню пополнения ")
     await callback.message.edit_text("Меню Пополнения",reply_markup=dodep_menu)
 
 #Оплата SBP
-@dp.callback_query(F.data == "btn_sbp")
+@payment_router.callback_query(F.data == "btn_sbp")
 async def handle_btn1(callback: CallbackQuery):
     await callback.answer("Оплата SBP")
     media = InputMediaPhoto(media=FSInputFile(path=f"img/sbp.png"), caption="Отсканируйте QR-код для оплаты по SBP")
@@ -18,14 +18,14 @@ async def handle_btn1(callback: CallbackQuery):
 
 
 #Оплата visa
-@dp.callback_query(F.data == "btn_visa")
+@payment_router.callback_query(F.data == "btn_visa")
 async def handle_btn1(callback: CallbackQuery):
     await callback.answer("Оплата visa")
     media = InputMediaPhoto(media=FSInputFile(path=f"img/visa.png"), caption="ВЕРНИ МАМИНУ КАРТОЧКУ! ")
     await callback.message.edit_media(media, reply_markup=dodep_menu_img)
 
 #Оплата TRC-20
-@dp.callback_query(F.data == "btn_crypto")
+@payment_router.callback_query(F.data == "btn_crypto")
 async def handle_btn1(callback: CallbackQuery):
     await callback.answer("Оплата TRC-20")
     await callback.message.edit_text("Кошелек для перевода: 8708010020:AAEVwKYRfRu3ZGawJZs4oAyuxTIT963a2EY ", reply_markup=dodep_menu_img)
