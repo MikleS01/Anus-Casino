@@ -45,22 +45,6 @@ dodep_menu_img = InlineKeyboardMarkup(inline_keyboard=[
 
 
 
-
-game_menu = InlineKeyboardMarkup(inline_keyboard=[
-    [
-        InlineKeyboardButton(text="В upgrade", callback_data="btn_upgrade")   
-    ],
-    [
-        InlineKeyboardButton(text="Кейсы", callback_data="btn_case")      
-    ],
-    [
-        InlineKeyboardButton(text="Контракт", callback_data="btn_contract")
-    ],
-    [
-        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu",style="danger",icon_custom_emoji_id="5843680709926981861")
-    ]
-])
-
 withdraw_menu = InlineKeyboardMarkup(inline_keyboard=[
     [
         InlineKeyboardButton(text="Вывод в стим", callback_data="btn_steam_w"),
@@ -87,3 +71,63 @@ withdraw_menu_img = InlineKeyboardMarkup(inline_keyboard=[
         InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu_from_img",style="danger",icon_custom_emoji_id="5843680709926981861")
     ]
 ])
+
+game_menu = InlineKeyboardMarkup(inline_keyboard=[
+    [
+        InlineKeyboardButton(text="Coin Flip", callback_data="btn_play_coin"),
+        InlineKeyboardButton(text="Обезъяний Прокрут", callback_data="btn_play_spin"),
+        InlineKeyboardButton(text="Камень-Ножницы-Бумага", callback_data="btn_play_rpc")
+    ],
+    [
+        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu",style="danger",icon_custom_emoji_id="5843680709926981861")
+    ]
+])
+
+
+
+
+game_menu_img = InlineKeyboardMarkup(inline_keyboard=[
+    [
+        InlineKeyboardButton(text="Coin Flip", callback_data="btn_play_coin"),
+    ],
+    
+    [
+        InlineKeyboardButton(text="Обезъяний Прокрут", callback_data="btn_play_spin"),     
+    ],
+    
+    [
+        InlineKeyboardButton(text="Камень-Ножницы-Бумага", callback_data="btn_play_rpc")
+    ],
+    [
+        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu",style="danger",icon_custom_emoji_id="5843680709926981861")
+    ]
+])
+
+coin_menu_img =  InlineKeyboardMarkup(inline_keyboard=[
+    [
+        InlineKeyboardButton(text="ОРЕЛ", callback_data="btn_male"),
+        InlineKeyboardButton(text="РЕШКА", callback_data="btn_female")
+    ],
+    [
+        InlineKeyboardButton(text="Выбрать Ставку", callback_data="btn_bet"),
+        InlineKeyboardButton(text="ALL IN", callback_data="btn_play_spin"),
+    ],
+    [
+        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu",style="danger",icon_custom_emoji_id="5843680709926981861")
+    ]
+
+])
+
+Monkey_spin_img =  InlineKeyboardMarkup(inline_keyboard=[
+    [
+        InlineKeyboardButton(text="Крутить",callback_data="btn_spin")
+    ],
+    [
+        InlineKeyboardButton(text="Выбор Ставки",callback_data="btn_bet")
+    ],
+    [
+        InlineKeyboardButton(text="Назад в меню", callback_data="btn_menu",style="danger",icon_custom_emoji_id="5843680709926981861")
+    ]
+
+])
+
